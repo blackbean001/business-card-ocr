@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: business-card-ocr
+  labels:
+    app: business-card-ocr
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: business-card-ocr
+  template:
+    metadata:
+      labels:
+        app: business-card-ocr
+    spec:
+      containers:
+        - name: bcard-ocr
+          image: asia-east1-docker.pkg.dev/bcard-ocr-jason-2026/ocr-repo/bcard-ocr:v1
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+          resources:
+            requests:
+              memory: "2Gi"
+              cpu: "1"
+            limits:
+              memory: "4Gi"
+              cpu: "2"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 60   # EasyOCR 加载需要时间
+            periodSeconds: 10

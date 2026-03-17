@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: business-card-ocr-svc
+spec:
+  type: LoadBalancer        # GCP 会自动分配一个公网 IP
+  selector:
+    app: business-card-ocr
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
